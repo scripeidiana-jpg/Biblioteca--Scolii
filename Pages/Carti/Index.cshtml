@@ -1,0 +1,117 @@
+@page
+@model BibliotecaScolii.Pages.Carti.IndexModel
+@{
+    ViewData["Title"] = "Lista de carti";
+}
+
+<h1>Lista de carti</h1>
+
+<form asp-page="./Index" method="get">
+    <div class="row g-2 align-items-end mb-3">
+        <div class="col-md-3">
+            <label class="form-label">Cauta:</label>
+            <input type="text" name="SearchString" value="@Model.CurrentFilter" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Materie:</label>
+            <select name="filtruMaterie" class="form-select">
+                <option value="">-- Toate materiile --</option>
+                @foreach (var materie in Model.MateriiDisponibile)
+                {
+                    <option value="@materie" selected="@(Model.FiltruMaterie == materie)">@materie</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Disponibilitate:</label>
+            <select name="filtruDisponibilitate" class="form-select">
+                <option value="">-- Toate --</option>
+                <option value="disponibil" selected="@(Model.FiltruDisponibilitate == "disponibil")">Disponibil</option>
+                <option value="indisponibil" selected="@(Model.FiltruDisponibilitate == "indisponibil")">Indisponibil</option>
+            </select>
+        </div>
+        <div class="col-auto">
+            <input type="submit" value="Filtreaza" class="btn btn-primary" />
+            <a asp-page="./Index" class="btn btn-secondary">Reseteaza</a>
+        </div>
+    </div>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                <a asp-page="./Index" asp-route-sortOrder="@Model.TitluSort"
+                   asp-route-searchString="@Model.CurrentFilter"
+                   asp-route-filtruMaterie="@Model.FiltruMaterie"
+                   asp-route-filtruDisponibilitate="@Model.FiltruDisponibilitate">
+                    @Html.DisplayNameFor(model => model.Carte[0].Titlu)
+                </a>
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Carte[0].Autor)
+            </th>
+            <th>
+                <a asp-page="./Index" asp-route-sortOrder="@Model.MaterieSort"
+                   asp-route-searchString="@Model.CurrentFilter"
+                   asp-route-filtruMaterie="@Model.FiltruMaterie"
+                   asp-route-filtruDisponibilitate="@Model.FiltruDisponibilitate">
+                    @Html.DisplayNameFor(model => model.Carte[0].Materie)
+                </a>
+            </th>
+            <th>
+                <a asp-page="./Index" asp-route-sortOrder="@Model.ClasaSort"
+                   asp-route-searchString="@Model.CurrentFilter"
+                   asp-route-filtruMaterie="@Model.FiltruMaterie"
+                   asp-route-filtruDisponibilitate="@Model.FiltruDisponibilitate">
+                    @Html.DisplayNameFor(model => model.Carte[0].Clasa)
+                </a>
+            </th>
+            <th>
+                <a asp-page="./Index" asp-route-sortOrder="@Model.DisponibilitateSort"
+                   asp-route-searchString="@Model.CurrentFilter"
+                   asp-route-filtruMaterie="@Model.FiltruMaterie"
+                   asp-route-filtruDisponibilitate="@Model.FiltruDisponibilitate">
+                    @Html.DisplayNameFor(model => model.Carte[0].EsteDisponibil)
+                </a>
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Carte)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Titlu)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Autor)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Materie)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Clasa)
+                </td>
+                <td>
+                    @if (item.EsteDisponibil)
+                    {
+                        <span class="badge bg-success">Disponibil</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Indisponibil</span>
+                    }
+                </td>
+                <td>
+                    <a asp-page="./Detalii" asp-route-id="@item.Id">Detalii</a> |
+                    @if (item.EsteDisponibil)
+                    {
+                        <a asp-page="./Imprumuta" asp-route-id="@item.Id">Imprumuta</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

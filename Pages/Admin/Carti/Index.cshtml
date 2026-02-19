@@ -1,0 +1,68 @@
+@page
+@model BibliotecaScolii.Pages.Admin.Carti.IndexModel
+@{
+    ViewData["Title"] = "Gestionare Carti";
+}
+
+<h1>Gestionare Carti</h1>
+
+<p>
+    <a asp-page="Creeaza" class="btn btn-primary">Adauga carte noua</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Carti[0].Titlu)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Carti[0].Autor)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Carti[0].Materie)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Carti[0].Clasa)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Carti[0].EsteDisponibil)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Carti)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Titlu)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Autor)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Materie)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Clasa)
+                </td>
+                <td>
+                    @if (item.EsteDisponibil)
+                    {
+                        <span class="badge bg-success">Disponibil</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Indisponibil</span>
+                    }
+                </td>
+                <td>
+                    <a asp-page="./Editeaza" asp-route-id="@item.Id">Editeaza</a> |
+                    <a asp-page="./Detalii" asp-route-id="@item.Id">Detalii</a> |
+                    <a asp-page="./Sterge" asp-route-id="@item.Id">Sterge</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

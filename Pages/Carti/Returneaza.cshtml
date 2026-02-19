@@ -1,0 +1,78 @@
+@page
+@model BibliotecaScolii.Pages.Carti.ReturneazaModel
+@{
+    ViewData["Title"] = "Returneaza carte";
+}
+
+<h1>Returneaza carte</h1>
+
+@if (!string.IsNullOrEmpty(Model.Mesaj))
+{
+    <div class="alert alert-success">@Model.Mesaj</div>
+}
+
+@if (!string.IsNullOrEmpty(Model.Eroare))
+{
+    <div class="alert alert-danger">@Model.Eroare</div>
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="post" asp-page-handler="Cauta">
+            <div class="form-group">
+                <label asp-for="NumeElev" class="control-label"></label>
+                <input asp-for="NumeElev" class="form-control" />
+                <span asp-validation-for="NumeElev" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PrenumeElev" class="control-label"></label>
+                <input asp-for="PrenumeElev" class="form-control" />
+                <span asp-validation-for="PrenumeElev" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClasaElev" class="control-label"></label>
+                <input asp-for="ClasaElev" type="number" min="1" max="8" class="form-control" />
+                <span asp-validation-for="ClasaElev" class="text-danger"></span>
+            </div>
+            <div class="form-group mt-3">
+                <input type="submit" value="Cauta imprumut" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+@if (Model.ImprumutGasit != null)
+{
+    <hr />
+    <h3>Imprumut activ gasit</h3>
+    <div>
+        <dl class="row">
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.ImprumutGasit.Carte.Titlu)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.ImprumutGasit.Carte.Titlu)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.ImprumutGasit.Carte.Autor)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.ImprumutGasit.Carte.Autor)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.ImprumutGasit.DataImprumut)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.ImprumutGasit.DataImprumut)
+            </dd>
+        </dl>
+    </div>
+    <form method="post" asp-page-handler="Returneaza">
+        <input type="hidden" name="imprumutId" value="@Model.ImprumutGasit.Id" />
+        <input type="submit" value="Returneaza cartea" class="btn btn-warning" />
+    </form>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

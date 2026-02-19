@@ -1,0 +1,53 @@
+@page "{id:int}"
+@model BibliotecaScolii.Pages.Admin.Carti.DetaliiModel
+@{
+    ViewData["Title"] = "Detalii carte";
+}
+
+<h1>Detalii carte</h1>
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Carte.Titlu)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Carte.Titlu)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Carte.Autor)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Carte.Autor)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Carte.Materie)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Carte.Materie)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Carte.Clasa)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Carte.Clasa)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Carte.EsteDisponibil)
+        </dt>
+        <dd class="col-sm-10">
+            @if (Model.Carte.EsteDisponibil)
+            {
+                <span class="badge bg-success">Disponibil</span>
+            }
+            else
+            {
+                <span class="badge bg-danger">Indisponibil</span>
+            }
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-page="./Editeaza" asp-route-id="@Model.Carte.Id">Editeaza</a> |
+    <a asp-page="./Index">Inapoi la lista</a>
+</div>

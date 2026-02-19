@@ -1,0 +1,28 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Pagina principala";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Biblioteca Scolii</h1>
+    <p class="lead">Bine ati venit la biblioteca scolii noastre!</p>
+    <hr />
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <h3>Carti disponibile</h3>
+            <p>Vizualizati lista completa de carti disponibile in biblioteca.</p>
+            <a asp-page="/Carti/Index" class="btn btn-primary">Vezi cartile</a>
+        </div>
+        <div class="col-md-4">
+            <h3>Imprumuta o carte</h3>
+            <p>Alege o carte disponibila si imprumut-o pe numele tau.</p>
+            <a asp-page="/Carti/Index" class="btn btn-success">Imprumuta</a>
+        </div>
+        <div class="col-md-4">
+            <h3>Returneaza o carte</h3>
+            <p>Ai terminat de citit? Returneaza cartea imprumutata.</p>
+            <a asp-page="/Carti/Returneaza" class="btn btn-warning">Returneaza</a>
+        </div>
+    </div>
+</div>

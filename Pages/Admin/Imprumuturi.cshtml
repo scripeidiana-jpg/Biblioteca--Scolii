@@ -1,0 +1,76 @@
+@page
+@model BibliotecaScolii.Pages.Admin.ImprumuturiModel
+@{
+    ViewData["Title"] = "Imprumuturi active";
+}
+
+<h1>Imprumuturi active</h1>
+
+@if (!string.IsNullOrEmpty(Model.Mesaj))
+{
+    <div class="alert alert-success">@Model.Mesaj</div>
+}
+
+@if (Model.Imprumuturi.Count == 0)
+{
+    <div class="alert alert-info">Nu exista imprumuturi active in acest moment.</div>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Imprumuturi[0].Carte.Titlu)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Imprumuturi[0].Carte.Autor)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Imprumuturi[0].NumeElev)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Imprumuturi[0].PrenumeElev)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Imprumuturi[0].ClasaElev)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Imprumuturi[0].DataImprumut)
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Imprumuturi)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Carte.Titlu)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Carte.Autor)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NumeElev)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.PrenumeElev)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ClasaElev)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.DataImprumut)
+                    </td>
+                    <td>
+                        <form method="post">
+                            <input type="hidden" name="imprumutId" value="@item.Id" />
+                            <input type="submit" value="Returneaza" class="btn btn-sm btn-warning" />
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

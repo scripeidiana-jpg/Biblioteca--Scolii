@@ -1,0 +1,24 @@
+@page
+@model BibliotecaScolii.Pages.Admin.LoginModel
+@{
+    ViewData["Title"] = "Autentificare Admin";
+}
+
+<h1>Autentificare Admin</h1>
+
+@if (!string.IsNullOrEmpty(Model.Eroare))
+{
+    <div class="alert alert-danger">@Model.Eroare</div>
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div class="mb-3">
+                <label asp-for="Parola" class="form-label">Parola</label>
+                <input asp-for="Parola" type="password" class="form-control" />
+            </div>
+            <button type="submit" class="btn btn-primary">Autentificare</button>
+        </form>
+    </div>
+</div>

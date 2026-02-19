@@ -1,0 +1,64 @@
+@page "{id:int}"
+@model BibliotecaScolii.Pages.Admin.Carti.StergeModel
+@{
+    ViewData["Title"] = "Sterge carte";
+}
+
+<h1>Sterge carte</h1>
+
+@if (!string.IsNullOrEmpty(Model.Eroare))
+{
+    <div class="alert alert-danger">@Model.Eroare</div>
+}
+
+@if (Model.Carte != null)
+{
+    <h3>Sunteti sigur ca doriti sa stergeti aceasta carte?</h3>
+    <div>
+        <dl class="row">
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Carte.Titlu)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Carte.Titlu)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Carte.Autor)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Carte.Autor)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Carte.Materie)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Carte.Materie)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Carte.Clasa)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Carte.Clasa)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Carte.EsteDisponibil)
+            </dt>
+            <dd class="col-sm-10">
+                @if (Model.Carte.EsteDisponibil)
+                {
+                    <span class="badge bg-success">Disponibil</span>
+                }
+                else
+                {
+                    <span class="badge bg-danger">Indisponibil</span>
+                }
+            </dd>
+        </dl>
+    </div>
+
+    <form method="post">
+        <input type="hidden" asp-for="Carte.Id" />
+        <input type="submit" value="Sterge" class="btn btn-danger" /> |
+        <a asp-page="./Index">Inapoi la lista</a>
+    </form>
+}
